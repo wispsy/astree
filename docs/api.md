@@ -66,10 +66,36 @@ shared helpers.
 
 ### JavaScript
 
-`astree.javascript.parse` uses tree-sitter and is enabled with
-`pip install astree[javascript]`. It returns the parser's native node model.
-The adapter does not normalize grammar-specific nodes or provide a source
-rewriter; callers should use tree-sitter's byte ranges and node fields.
+Install `astree[javascript]` to enable the first-party `parse-js` adapter.
+
+```python
+from astree import walk
+from astree.javascript import parse
+
+tree = parse("export const café = config?.name;", mode="module")
+declaration = next(node for node in walk(tree) if node.type == "lexical_declaration")
+binding = declaration.children[0].child_by_field_name("name")
+assert binding.text == "café".encode()
+assert binding.parent.type == "variable_declarator"
+```
+
+`parse(source, mode=None, filename="<string>")` tries script mode first and
+selects module mode when it produces fewer diagnostics. Use an explicit
+`mode="script"` or `mode="module"` when the file type is known. Invalid input
+returns a program view with `has_error`, structured `diagnostics` and, where
+recovery can resume, subsequent statements.
+
+Views expose `children`, `parent`, byte ranges, zero-based byte points and
+UTF-8 `text`. `span` exposes the parser's additional coordinate systems.
+`find_all` accepts familiar Astree names such as `lexical_declaration` and
+native names such as `VariableDeclaration`. `native` exposes the typed parser
+node, `comments` exposes source trivia and `to_estree()` serializes the tree.
+
+This adapter exposes semantic children. Code that previously used concrete
+punctuation nodes, Tree-sitter query objects, cursor APIs or incremental edits
+must migrate to the Astree or native parser APIs. See the
+[parse-js compatibility report](https://github.com/wispsy/parse-js/blob/main/docs/compatibility.md)
+for syntax coverage and known early-error gaps.
 
 ## 4. Streaming Parsers & Collectors
 
