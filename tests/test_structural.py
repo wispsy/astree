@@ -51,10 +51,10 @@ class StructuralTests(unittest.TestCase):
         self.assertEqual(changed.children[0].text, 'TITLE')
 
     @unittest.skipUnless(
-        importlib.util.find_spec('tree_sitter') and importlib.util.find_spec('tree_sitter_javascript'),
+        importlib.util.find_spec('parse_js'),
         'JavaScript extra is not installed',
     )
-    def test_javascript_uses_tree_sitter_nodes(self):
+    def test_javascript_uses_first_party_nodes(self):
         tree = parse_javascript('const answer = 42;')
         self.assertEqual(tree.type, 'program')
         self.assertTrue(any(node.type == 'lexical_declaration' for node in walk(tree)))

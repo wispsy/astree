@@ -82,8 +82,8 @@ assert list(walk(python_tree))
 ```
 
 `astree.markdown.parse` returns a source-span tree for headings, paragraphs,
-lists, and fenced code blocks. `astree.javascript.parse` returns a tree-sitter
-JavaScript node and requires the optional extra.
+lists, and fenced code blocks. `astree.javascript.parse` returns an Astree view of a first-party
+`parse-js` syntax tree and requires the optional extra.
 
 ### Structured Record Extraction
 
