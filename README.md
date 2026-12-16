@@ -1,4 +1,13 @@
-# astree
+<table>
+  <tr>
+    <td><img src="docs/assets/astree-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>astree</h1>
+      <a href="https://pypi.org/project/astree/"><img src="https://img.shields.io/pypi/v/astree" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/astree/"><img src="https://img.shields.io/pypi/pyversions/astree" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 Shared structural traversal with specialized HTML, JSON, Markdown, Python, and JavaScript adapters.
 
@@ -25,7 +34,8 @@ For development:
 ```sh
 git clone https://github.com/wispsy/astree.git
 cd astree
-uv sync
+ev install
+ev env verify
 ```
 
 JavaScript support is optional:
@@ -34,7 +44,7 @@ JavaScript support is optional:
 uv sync --extra javascript
 ```
 
-## Quick Start
+## Quickstart
 
 ### Basic Parsing & Queries
 
