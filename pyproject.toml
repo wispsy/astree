@@ -37,3 +37,6 @@ build-backend = "evok_build.backend"
 
 [tool.evok-build]
 source-include = [".ci/bootstrap.txt", "tests/**", "docs/**", "examples/**", "scripts/**", "LICENSE", "README.md"]
+
+[tool.evok.workspace]
+members = []
