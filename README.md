@@ -1,10 +1,11 @@
 <table>
   <tr>
-    <td><img src="docs/assets/astree-avatar.png" width="75" alt="" /></td>
+    <td><img src="https://raw.githubusercontent.com/wispsy/astree/main/docs/assets/astree-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>astree</h1>
-      <a href="https://pypi.org/project/astree/"><img src="https://img.shields.io/pypi/v/astree" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/astree/"><img src="https://img.shields.io/pypi/pyversions/astree" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/astree/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/astree/"><img src="https://img.shields.io/pypi/v/astree" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -28,6 +29,9 @@ Requires Python 3.14+.
 ```sh
 pip install astree
 ```
+
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add astree` followed by `ev install`.
 
 For development:
 
@@ -111,7 +115,7 @@ records = extract_all(doc, 'article.card', {
 
 ## Documentation
 
-See [docs/api.md](docs/api.md) for full API details, selector capabilities, collectors, and structured extraction specifications.
+See [docs/api.md](https://github.com/wispsy/astree/blob/main/docs/api.md) for full API details, selector capabilities, collectors, and structured extraction specifications.
 
 ## Running Tests
 

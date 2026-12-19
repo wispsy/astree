@@ -7,7 +7,7 @@ from .parser import Document, DocumentParser, ParseLimitError
 from .selectors import SelectorSyntaxError
 from .structural import Structural, ancestors, descendants, transform, walk
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 
 __all__ = [
     'Document',
