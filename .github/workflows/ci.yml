@@ -23,5 +23,6 @@ jobs:
       - run: python -m pip install uv
       - run: |
           python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+      - run: peaches check src tests
       - run: ev build --backend declared --dist dist .
       - run: python scripts/qualify.py dist "${{ matrix.profile }}"
